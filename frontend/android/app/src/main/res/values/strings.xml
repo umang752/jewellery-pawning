@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PawnShop</string>
+    <string name="title_activity_main">PawnShop</string>
+    <string name="package_name">com.pawnshop.app</string>
+    <string name="custom_url_scheme">com.pawnshop.app</string>
+</resources>
