@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 
+require('dotenv').config();
 const app = express();
 const port = process.env.PORT || 5000;
 
@@ -11,14 +12,18 @@ app.use(express.json());
 const { MongoMemoryServer } = require('mongodb-memory-server');
 
 // MongoDB connection
-let mongoServer;
-
 const connectDB = async () => {
-  mongoServer = await MongoMemoryServer.create();
-  const uri = mongoServer.getUri();
+  let uri = process.env.MONGODB_URI;
+  if (!uri) {
+    const mongoServer = await MongoMemoryServer.create();
+    uri = mongoServer.getUri();
+    console.log("Using in-memory MongoDB! URL:", uri);
+  } else {
+    console.log("Using MongoDB from .env URI");
+  }
   
   await mongoose.connect(uri);
-  console.log("Connected to in-memory MongoDB! URL:", uri);
+  console.log("Connected to MongoDB successfully!");
 };
 
 connectDB().catch(err => {
